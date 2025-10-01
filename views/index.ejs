@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Manager</title>
+    <!-- <link rel="stylesheet" href="./stylesheets/style.css"> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="bg-linear-to-r from-gray-950 to-gray-900 w-full relative min-h-screen">
+
+        <nav class="w-full h-14 bg-linear-to-r from-gray-900 to-gray-800 mx-auto text-gray-300 flex items-center justify-center text-2xl">
+            Notes Manager
+        </nav>
+
+        <form action="/create" method="POST" class="form flex flex-col gap-5 w-1/2 min-w-96 text-white mx-auto items-center">
+
+            <input
+                class="bg-gray-800 block w-full h-10 rounded-md px-3 mt-5 outline-none focus:ring-[rgba(102,175,255,1)] focus:ring-1 transition duration-400 ease-out"
+                type="text"
+                name="title" 
+                placeholder="Enter title here...">  
+
+            <textarea
+                class="bg-gray-800 block w-full h-28 rounded-md px-3 py-2 resize-none outline-none focus:ring-[rgba(102,175,255,1)] focus:ring-1 transition duration-400 ease-out"
+                name="description" 
+                placeholder="Enter Description here..."></textarea>
+
+            <button
+                class="bg-indigo-500 px-6 py-1 rounded-md cursor-pointer hover:bg-indigo-600 hover:shadow-[0_0_20px_oklch(58.5%_0.233_277.117)] font-medium select-none"
+                type="submit">Submit</button>
+
+        </form>
+
+        <!-- TASKS UI -->
+        <div class="tasks mt-8 w-[95%] mx-auto flex flex-wrap gap-x-10">
+            <% if(tasks.length >0){ %>
+                <% tasks.forEach((task)=>{ %>
+                    <!-- TASK UI START -->
+                    <div class="task w-72 text-white bg-gray-800 rounded-md h-64 hover:bg-zinc-900 transition-colors duration-250 ease-out mb-10">
+
+                        <div class="taskDetails mx-5 mt-6 h-[62%]">
+                            <h2 class="text-white text-3xl tracking-tight line-clamp-1 text-ellipsis">
+                                <%= task.taskName %>
+                            </h2>
+                            <p class="text-gray-300 mt-5 line-clamp-4 text-ellipsis">
+                                <%= task.taskDescription %>
+                            </p>
+                        </div>
+
+                        <div class="taskOperations text-gray-400 mx-5 mt-7 flex gap-5 tracking-tight select-none">
+                            <a href="/show/<%= task.id %>" class="hover:text-gray-200 hover:scale-108 transition-all duration-300 ease-out">Read more</a>
+                            <a href="/wantToEdit/<%= task.id%>" class="hover:text-gray-200 hover:scale-108 transition-all duration-300 ease-out">Edit task</a>
+                            <a href="#" data-task-id="<%= task.id%>" class="delete-task-button hover:text-gray-200 hover:scale-108 transition-all duration-300 ease-out">Delete task</a>
+                        </div>
+                    </div>
+                    <!-- TASK UI END -->
+                    <% }) %>
+
+            <% }else{ %>
+                <h3 class="text-white font-bold text-2xl font-[sans-serif] absolute top-1/2 left-1/2 transform -translate-x-1/2 mt-20">NO TASK YET...</h3>
+            <% } %>
+        </div>
+        <!-- TASKS UI END -->
+
+        <!-- MODAL OVERLAY STARTS-->
+        <div id="modal-overlay"
+            class="fixed inset-0 bg-[rgba(0,_0,_0,_0.5)] z-10 flex items-center justify-center invisible opacity-0 transition-all duration-200 ease">
+            <!-- MODAL POPUP STARTS -->
+            <div id="modal-popup"
+                class="absolute bg-gray-800 w-150 h-52 rounded-4xl flex flex-col items-center px-24 py-8 gap-y-8 opacity-0 "
+                style="transform:scale(.6); transition: opacity 0.2s ease, transform 0.2s ease">
+
+                <p class="text-gray-400 text-lg text-center">Task will be permanently deleted! Are you sure you want to
+                    delete task?</p>
+
+                <div class="space-x-4 ">
+                    <button id="cancel-button"
+                        class="bg-indigo-500 text-white px-10 py-3 font-semibold rounded-lg hover:bg-indigo-400 cursor-pointer select-none">Cancel</button>
+                    <button id="delete-confirm-button"
+                        class="bg-indigo-500 text-white px-10 py-3 font-semibold rounded-lg hover:bg-indigo-400 cursor-pointer select-none"
+                        data-task-id="123">
+                        Yes, Delete it</button>
+                </div>
+
+            </div>
+        </div>
+        <!-- MODAL OVERLAY ENDS -->
+        <!-- MODAL POPUP ENDS -->
+
+    </div>
+
+    <script src="/javascripts/homePage.js"></script>
+</body>
+
+</html>
